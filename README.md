@@ -4,21 +4,21 @@
 
 Mossoró, Brazil · Open to remote backend, infrastructure and cloud support roles
 
-[Portfolio](https://telicooliveira.com.br) · [LinkedIn](https://www.linkedin.com/in/télico-oliveira-silva-filho-7a32b4298) · [Python DevOps Lab](https://github.com/telicoscience/rest-api-flask) · [Kubernetes Lab](https://github.com/telicoscience/devops-labs-docker-k8s) · [EduTrack](https://github.com/telicoscience/EduTrack-Microservices)
+[Portfolio](https://telicooliveira.com.br) · [LinkedIn](https://www.linkedin.com/in/télico-oliveira-silva-filho-7a32b4298) · [Python DevOps Lab](https://github.com/telicoscience/devops-lab-python-flask) · [Kubernetes Lab](https://github.com/telicoscience/devops-labs-docker-k8s) · [EduTrack](https://github.com/telicoscience/EduTrack-Microservices)
 
 I teach mathematics and work part-time in DevOps/SRE. My infrastructure work includes administering Linux servers, configuring reverse proxies and troubleshooting Docker deployments on virtual private servers. I hold a master's degree in Mathematics and am pursuing a teaching degree in Computing.
 
-## Featured lab · [Python DevOps — Flask and AWS](https://github.com/telicoscience/rest-api-flask)
+## Featured lab · [Python DevOps — Flask, Vercel and AWS](https://github.com/telicoscience/devops-lab-python-flask)
 
-**How do I know a release is ready?** I use a small Flask API to explore that question from the test suite to the container runtime. The greeting endpoint can respond even when the database is unreachable. A request for user records exercises the data layer as well.
+**How do I know a release is ready?** I use a small Flask API to explore that question from the test suite to the container runtime. The greeting endpoint can respond even when the database is unreachable. A request for user records exercises the data layer as well. Today, the Vercel Flask entrypoint and the local mocked pytest suite are working; the AWS ECR/ECS Fargate delivery path is planned (not in production).
 
 | Review the evidence | What I found |
 | --- | --- |
-| [Python tests](https://github.com/telicoscience/rest-api-flask/blob/main/tests/test_application.py) | All three tests passed together, yet one lookup failed in isolation. The test depended on a record created earlier. |
-| [Docker Compose](https://github.com/telicoscience/rest-api-flask/blob/main/docker-compose.yml) | A source bind mount makes local development convenient and leaves the standalone image to be verified separately. |
-| [AWS delivery workflow](https://github.com/telicoscience/rest-api-flask/blob/main/.github/workflows/main.yml) | The workflow targets ECR and ECS Fargate. The Flask listener and task definition specify different ports. Fixing that is a release prerequisite. |
+| [Python tests](https://github.com/telicoscience/devops-lab-python-flask/blob/main/tests/test_application.py) | All three tests passed together, yet one lookup failed in isolation. The test depended on a record created earlier. |
+| [Docker Compose](https://github.com/telicoscience/devops-lab-python-flask/blob/main/docker-compose.yml) | A source bind mount makes local development convenient and leaves the standalone image to be verified separately. |
+| [AWS delivery workflow](https://github.com/telicoscience/devops-lab-python-flask/blob/main/.github/workflows/main.yml) | The workflow targets ECR and ECS Fargate. The Flask listener and task definition specify different ports. Fixing that is a release prerequisite. |
 
-[Run the local demo](https://github.com/telicoscience/rest-api-flask#local-demo) · [Engineering log](https://github.com/telicoscience/rest-api-flask/blob/main/docs_build-log.md) · [Release roadmap](https://github.com/telicoscience/rest-api-flask/issues/1)
+[Run the local demo](https://github.com/telicoscience/devops-lab-python-flask#local-demo) · [Engineering log](https://github.com/telicoscience/devops-lab-python-flask/blob/main/docs_build-log.md) · [Release roadmap](https://github.com/telicoscience/devops-lab-python-flask/issues/1)
 
 ## Featured project · [EduTrack](https://github.com/telicoscience/EduTrack-Microservices)
 
