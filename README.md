@@ -1,30 +1,16 @@
 # Télico Oliveira
 
-**Backend Developer · Java & Spring Boot · DevOps & Cloud · MSc in Mathematics**
+**DevOps & Backend Engineering** · Mossoró, Brazil · Open to remote roles
 
-Mossoró, Brazil · Open to remote backend, infrastructure and cloud support roles
+[Portfolio](https://telicooliveira.com.br) · [LinkedIn](https://www.linkedin.com/in/télico-oliveira-silva-filho-7a32b4298) · [EduTrack](https://github.com/telicoscience/EduTrack-Microservices) · [Python DevOps Lab](https://github.com/telicoscience/devops-lab-python-flask) · [Kubernetes Lab](https://github.com/telicoscience/devops-labs-docker-k8s)
 
-[Portfolio](https://telicooliveira.com.br) · [LinkedIn](https://www.linkedin.com/in/télico-oliveira-silva-filho-7a32b4298) · [Python DevOps Lab](https://github.com/telicoscience/devops-lab-python-flask) · [Kubernetes Lab](https://github.com/telicoscience/devops-labs-docker-k8s) · [EduTrack](https://github.com/telicoscience/EduTrack-Microservices)
+I work part-time in DevOps/SRE and teach mathematics. I administer Linux servers, configure reverse proxies and troubleshoot Docker deployments on VPS hosts. In my own projects, I build Java services with Spring Boot and use Python to test how applications behave when dependencies fail.
 
-I teach mathematics and work part-time in DevOps/SRE. My infrastructure work includes administering Linux servers, configuring reverse proxies and troubleshooting Docker deployments on virtual private servers. I hold a master's degree in Mathematics and am pursuing a teaching degree in Computing.
+I hold an MSc in Mathematics and am pursuing a teaching degree in Computing.
 
-## Featured lab · [Python DevOps — Flask, Vercel and AWS](https://github.com/telicoscience/devops-lab-python-flask)
+## [EduTrack](https://github.com/telicoscience/EduTrack-Microservices) · Grade publication and notifications
 
-**How do I know a release is ready?** I use a small Flask API to explore that question from the test suite to the container runtime. The greeting endpoint can respond even when the database is unreachable. A request for user records exercises the data layer as well. Today, the Vercel Flask entrypoint and the local mocked pytest suite are working; the AWS ECR/ECS Fargate delivery path is planned (not in production).
-
-| Review the evidence | What I found |
-| --- | --- |
-| [Python tests](https://github.com/telicoscience/devops-lab-python-flask/blob/main/tests/test_application.py) | All three tests passed together, yet one lookup failed in isolation. The test depended on a record created earlier. |
-| [Docker Compose](https://github.com/telicoscience/devops-lab-python-flask/blob/main/docker-compose.yml) | A source bind mount makes local development convenient and leaves the standalone image to be verified separately. |
-| [AWS delivery workflow](https://github.com/telicoscience/devops-lab-python-flask/blob/main/.github/workflows/main.yml) | The workflow targets ECR and ECS Fargate. The Flask listener and task definition specify different ports. Fixing that is a release prerequisite. |
-
-[Run the local demo](https://github.com/telicoscience/devops-lab-python-flask#local-demo) · [Engineering log](https://github.com/telicoscience/devops-lab-python-flask/blob/main/docs_build-log.md) · [Release roadmap](https://github.com/telicoscience/devops-lab-python-flask/issues/1)
-
-## Featured project · [EduTrack](https://github.com/telicoscience/EduTrack-Microservices)
-
-As a teacher, I need to be able to correct a draft grade without notifying a family. That distinction shapes how I build **EduTrack**, my educational software project. The grade service publishes an event when a grade is released. A separate notification service uses the event ID to prevent duplicate processing.
-
-[![EduTrack web dashboard](https://raw.githubusercontent.com/telicoscience/EduTrack-Microservices/main/screenshot/frontend-dashboard.png)](https://github.com/telicoscience/EduTrack-Microservices)
+As a teacher, I often need to correct a grade before sharing it. In EduTrack, I modelled grade creation and publication as separate events. Here's how a `grade.published` event reaches the notification service.
 
 ```mermaid
 flowchart LR
@@ -34,21 +20,39 @@ flowchart LR
     C -. After retries fail .-> E[Dead-letter queue]
 ```
 
-| Engineering question | Implementation |
-| --- | --- |
-| Who owns each record? | Six Java 21 and Spring Boot services, each with its own PostgreSQL database. |
-| Who can see a grade? | JWT authentication, role checks and resource ownership checks on the server. |
-| What if processing fails? | Exponential backoff and a dead-letter queue for messages that exhaust their retries. |
-| How can I run it locally? | A Bash launcher starts the databases, RabbitMQ, services and clients. |
+The consumer checks the event ID so that redelivery doesn't create a second notification. Failed attempts use exponential backoff. Once retries run out, RabbitMQ routes the message to a dead-letter queue.
+
+- **Data ownership** · Six Java 21 and Spring Boot services each own a PostgreSQL database.
+- **Access control** · The backend validates JWTs and checks roles and resource ownership.
+- **Local setup** · A Bash launcher starts the databases, RabbitMQ, services and clients.
 
 [Read the messaging design](https://github.com/telicoscience/EduTrack-Microservices/blob/main/docs/messaging-and-notifications.md) · [Inspect the launcher](https://github.com/telicoscience/EduTrack-Microservices/blob/main/scripts/edutrack.sh) · [Explore the gradebook](https://github.com/telicoscience/EduTrack-Microservices/blob/main/screenshot/frontend-gradebook.png)
 
-## More projects
+<details>
+<summary>View the EduTrack dashboard</summary>
 
-| Repository | What to look for |
+[![EduTrack web dashboard](https://raw.githubusercontent.com/telicoscience/EduTrack-Microservices/main/screenshot/frontend-dashboard.png)](https://github.com/telicoscience/EduTrack-Microservices)
+
+</details>
+
+## [Python DevOps Lab](https://github.com/telicoscience/devops-lab-python-flask) · Testing a Flask release
+
+The greeting endpoint can return HTTP 200 while MongoDB is down. A user lookup tests the database connection too. I used that difference to investigate what a passing test suite and a running container actually prove.
+
+| Check | Finding |
 | --- | --- |
-| [Kubernetes Troubleshooting Lab](https://github.com/telicoscience/devops-labs-docker-k8s) | Start with an Nginx outage in Docker Compose. The first Kubernetes startup-failure exercise is in design. |
-| [Linear Algebra](https://github.com/telicoscience/linear-algebra) | Explore text similarity by turning documents into bag-of-words vectors. |
+| [Python tests](https://github.com/telicoscience/devops-lab-python-flask/blob/main/tests/test_application.py) | All three tests passed together, yet one lookup failed in isolation. The test depended on a record created earlier. |
+| [Docker Compose](https://github.com/telicoscience/devops-lab-python-flask/blob/main/docker-compose.yml) | Compose mounts the local source tree, so I still need to test the image on its own. |
+| [AWS delivery workflow](https://github.com/telicoscience/devops-lab-python-flask/blob/main/.github/workflows/main.yml) | The workflow targets ECR and ECS Fargate. The Flask listener and task definition specify different ports. Fixing that is a release prerequisite. |
+
+The Vercel entrypoint and local mocked pytest suite work. The AWS deployment is planned.
+
+[Run the local demo](https://github.com/telicoscience/devops-lab-python-flask#local-demo) · [Engineering log](https://github.com/telicoscience/devops-lab-python-flask/blob/main/docs_build-log.md) · [Release roadmap](https://github.com/telicoscience/devops-lab-python-flask/issues/1)
+
+## Troubleshooting and applied mathematics
+
+- **[Nginx outage lab](https://github.com/telicoscience/devops-labs-docker-k8s)** · [Follow the runbook](https://github.com/telicoscience/devops-labs-docker-k8s/blob/main/labs/01-http-outage/README.md) to reproduce an HTTP outage in Docker Compose, inspect container status and logs, and verify recovery with `curl`. A Kubernetes startup failure is the next planned exercise.
+- **[Text search with linear algebra](https://github.com/telicoscience/linear-algebra)** · I implemented bag-of-words vectors and cosine similarity in Python to rank documents against a query.
 
 ## Tools I use
 
@@ -56,6 +60,4 @@ flowchart LR
 - **Backend and data** · Java 21, Spring Boot, Python, Flask, PostgreSQL, RabbitMQ
 - **Web and mobile projects** · JavaScript, React, React Native, Expo
 
-## What I'm studying next
-
-I'm exploring Kubernetes, CI/CD and observability. The question driving my distributed systems studies is how to detect a stalled consumer before users notice missing notifications.
+**Current focus** · I'm studying Kubernetes, CI/CD and observability. My next question for EduTrack is how to detect a stalled RabbitMQ consumer before users notice missing notifications.
